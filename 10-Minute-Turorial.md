@@ -1,7 +1,5 @@
 Last update for v 0.0.6
 
-# 10 minute Tutorial
-
 ### To load RNA-seq files
 After analysed your RNA-seq with cuffdiff on [Galaxy](https://usegalaxy.org/), download these 4 files:
 
