@@ -83,7 +83,7 @@ If you are not sure about a gene name you can search it with
 
 ***
 
-## Make Graphs
+## Step 4. Make Graphs
 ### Heatmap
 
 Make heatmap is easy. After selected your genes/isoform just run:
