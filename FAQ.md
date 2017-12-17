@@ -1,4 +1,4 @@
-### What does "Papillon" means?
+### What does "Papillon" mean?
 Papillon is a common word used in Italy for the bow tie.
 Every RNA-seq software takes the name from the tuxedo suite. Papillon (the P indicate that is wrote in Python) is an alternative software to cummeRbund (the R indicate that is wrote in R).
 
