@@ -4,4 +4,4 @@
 
 Manual
 
-FAQ
+[FAQ](https://github.com/domenico-somma/Papillon/wiki/FAQ)
