@@ -7,4 +7,4 @@ No. To analyse RNA-seq data you need many tools. A complete "collection" of thes
 Papillon is just one of these tools not (yet? :) in Galaxy, but useful to visualize Galaxy RNA-seq result.
 
 ### Why does the genes differential expressed not match the isoforms differential expressed?
-Papillon just shows you what are the results from the RNA-seq analysis. Please refer to [Cuffdiff Manual](http://cole-trapnell-lab.github.io/cufflinks/cuffdiff/) to understand why they are different.
+Papillon just shows what are the results from the RNA-seq analysis. Please refer to [Cuffdiff Manual](http://cole-trapnell-lab.github.io/cufflinks/cuffdiff/) to understand why they are different.
