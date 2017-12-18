@@ -256,7 +256,7 @@ See [seaborn.heatmap documentation for more information](https://seaborn.pydata.
 
 **export** - True/False
 
-False is default. Whether or not export the selected isoforms as .png file.
+False is default. Whether or not export the heatmap as .png file.
 
 **options
 Accept all the parameter and values accepted by seaborn.clustermap.
@@ -277,7 +277,7 @@ i.e.:
 
 ***
 
-**`self.plot(self, title="", legend=True, z_score=False, export=False, df=None, size=10, ci=None, **option)`**
+**`self.plot(self, title="", legend=True, z_score=False, export=False, df=None, size=10, **option)`**
 
 Create a lineplot with self.selected.  Max number of genes/isoforms is 200.
 
@@ -286,7 +286,6 @@ Create a lineplot with self.selected.  Max number of genes/isoforms is 200.
 **title** - _str_
 
 accept a string as title of the plot
-
 
 **legend** - True/False 
 
@@ -299,17 +298,14 @@ Z scores are: z = (x - mean)/std, so values in each row will get the mean of the
 
 **export** - True/False
 
-False is default. Whether or not export the selected isoforms as .png file.
+False is default. Whether or not export the plot as .png file.
 
 **df** - _pandas.DataFrame_
 
 accept a dataframe different from self.selected. It should have a papillon class structure.
 
-size
-=10, 
-
-ci
-=None
+**size** - _int_
+Size of the figure to create. Default is 10 
 
 **options - all the options accepted by seaborn.factorplot. [See seaborn.factorplot documentation for more info.](https://seaborn.pydata.org/generated/seaborn.factorplot.html)
 
@@ -331,7 +327,7 @@ i.e.:
 
 **`self.search(self, word, where, how="table", export=False)`**
 
- search among gene/isoform names in detected and significant.
+search among gene/isoform names in detected and significant.
 
 **word** - _str_
 str to search among the gene names
@@ -339,9 +335,24 @@ str to search among the gene names
 **where** - _"genes_detected"_, _"genes_significant"_, _"isoforms_detected"_, _"isoforms_significant"_
 define where search the word.
 
-**how** - accept:
-            "table" return the dataframe with the genes found
-            "list" return a list of names, no duplicates
-            "selected" put the genes found among the differential expressed 
-                       genes in self.selected (to plot),
-                       working only with where="significant"
+**how** - _"table"_, _"list"_ or _"selected"_
+
+_"table"_ return found names as pandas.DataFrame.
+
+_"list"_ return found names as list with no duplicates.
+
+_"selected"_ select the genes/isoforms as self.selected, works only with where="...significant"
+
+**export** - True/False
+
+False is default. Whether or not export the found isoforms/genes as .xls file.
+
+i.e.:
+
+     import papillon as pl
+
+     MyExp=pl.read_db("My Experiment")
+
+     MyExp.search(word="IL", where="genes_significant", export=True)
+
+     MyExp.search(word="CCL", where="isoforms_detected", how="list")
