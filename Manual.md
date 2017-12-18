@@ -8,7 +8,7 @@ Papillon is a python alternative to cummeRbund to read and plot Galaxy RNA-seq d
 
 [Class](https://github.com/domenico-somma/Papillon/wiki/Manual#class)
 
-[Class Methods](https://github.com/domenico-somma/Papillon/wiki/Manual#class-Methods)
+[Class Methods](https://github.com/domenico-somma/Papillon/wiki/Manual#class-methods)
 
 
 ## Installation
