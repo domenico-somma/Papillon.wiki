@@ -84,6 +84,10 @@ If you are not sure about a gene name you can search it with
 ***
 
 ## Step 4. Make Graphs
+You can change the samples order with `.change_order(new_order_list)`, for example:
+
+MyExp.change_order(["Sample 4","Sample 3","Sample 2","Sample 1"])
+
 ### Heatmap
 
 Make heatmap is easy. After selected your genes/isoform just run:
