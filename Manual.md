@@ -244,6 +244,10 @@ i.e.:
 
 Generate a heatmap with self.selected genes/isoforms
 
+![Heatmap figure](https://www.dropbox.com/s/txsld8jp9bo5ylj/tutorial_heatmap_z.png?raw=1)
+
+![Heatmap figure2](https://www.dropbox.com/s/tqipfuyf9mxjmyi/tutorial_heatmap.png?raw=1)
+
 **z_score** - True/False or 1.
 
 True is default. Whether or not apply z-score normalization. Z-score normalization is quite common in heatmap for gene/isoform expression.
