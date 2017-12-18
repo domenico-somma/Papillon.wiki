@@ -1,14 +1,14 @@
 Papillon is a python alternative to cummeRbund to read and plot Galaxy RNA-seq data.
 
-[Installation](https://github.com/domenico-somma/Papillon/wiki/Manual#Installation)
+[Installation](https://github.com/domenico-somma/Papillon/wiki/Manual#installation)
 
-[To start](https://github.com/domenico-somma/Papillon/wiki/Manual#To-start)
+[To start](https://github.com/domenico-somma/Papillon/wiki/Manual#to-start)
 
-[Functions](https://github.com/domenico-somma/Papillon/wiki/Manual#Functions)
+[Functions](https://github.com/domenico-somma/Papillon/wiki/Manual#functions)
 
-[Class](https://github.com/domenico-somma/Papillon/wiki/Manual#Class)
+[Class](https://github.com/domenico-somma/Papillon/wiki/Manual#class)
 
-[Class Methods](https://github.com/domenico-somma/Papillon/wiki/Manual#Class-Methods)
+[Class Methods](https://github.com/domenico-somma/Papillon/wiki/Manual#class-Methods)
 
 
 ## Installation
