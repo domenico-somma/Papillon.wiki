@@ -85,7 +85,7 @@ Some papillon class methods create
 
 ### Class Methods:
 
-`self.dropComparison(self, comparison)`
+**`self.dropComparison(self, comparison)`**
 
 Drop Comparison or list of comparisons and re-calculate significant genes/isoforms
 
@@ -102,7 +102,7 @@ i.e.:
 
 ***
 
-`self.change_order(self, new_order)`
+**`self.change_order(self, new_order)`**
 
 Change the samples order
 
@@ -118,7 +118,7 @@ i.e.:
 
 ***
 
-`self.get_gene(self, genelist=None, comparison=None, sign=None, export=False)`
+**`self.get_gene(self, genelist=None, comparison=None, sign=None, export=False)`**
 
 This method selects genes. Create `self.selected` and `self.type_selected="gene"`
 
@@ -137,7 +137,7 @@ If _">"_ is passed, it selects all genes higher in the first term compared to th
 
 I.e. 
 
-`self.get_gene(comparison="Sample 3_vs_Sample 4", sign=">")`
+`self.get_gene(self, comparison="Sample 3_vs_Sample 4", sign=">")`
 
 select all the genes where Sample 3 is higher ( > ) than Sample 4
 
@@ -160,7 +160,7 @@ i.e.:
 
 ***
 
-**`self.get_isoform(genelist=None, comparison=None, sign=None, export=False, show_dup=False)`**
+**`self.get_isoform(self, genelist=None, comparison=None, sign=None, export=False, show_dup=False)`**
 
 This method selects isoform. Create `self.selected` and `self.type_selected="isoform"`
 
@@ -179,7 +179,7 @@ If _">"_ is passed, it selects all isoforms higher in the first term compared to
 
 I.e. 
 
-`self.get_isoform(comparison="Sample 3_vs_Sample 4", sign=">")`
+`self.get_isoform(self, comparison="Sample 3_vs_Sample 4", sign=">")`
 
 select all the isoforms where Sample 3 is higher ( > ) than Sample 4
 
@@ -189,6 +189,7 @@ select all the isoforms where Sample 3 is higher ( > ) than Sample 4
 False is default. Whether or not export the selected isoforms as .xls file.
 
 **show_dup** - True/False
+
 False is default.  Whether or not indicate if there are more then 1 isoform for each gene name in the exported .xls file (export=True required)
 
 i.e.:
@@ -204,13 +205,67 @@ i.e.:
      MyExp.get_isoform(genelist="my_list.txt", comparison="Sample 3_vs_Sample 4", sign="<")
 
 ***
+
 **`self.onlyFPKM(return_as, **option)`**
 
+Use self.selected and return a DataFrame with only FPKM values columns.
 
+**return_as** - _"df"_, _"array"_ or _"gene name"_
 
+_"df"_ return a pandas DataFrame, _"array"_ return a numpy array, _"gene name"_ return a pandas DataFrame containing gene names in addition to the FPKM values columns
 
-`self.heatmap(z_score=True, col_cluster=False, method="complete", cmap="seismic", export=False, **options)`
+**option - accepts extra_df parameter
+extra_df parameter accepts an external dataframe (it has to be a papillon class format).
 
-`self.plot(title="", legend=True, z_score=False, export=False, df=None, size=10, ci=None, **option)`
+i.e.:
 
-`self.search(word, where, how="table", export=False)`
+     import papillon as pl
+
+     MyExp=pl.read_db("My Experiment")
+
+     MyExp.get_isoform()
+
+     MyExp.onlyFPKM("df")
+
+***
+
+**`self.heatmap(self, z_score=True, col_cluster=False, method="complete", cmap="seismic", export=False, **options)`**
+
+Generate a heatmap with self.selected genes/isoforms
+
+**z_score** - True/False or 1.
+
+True is default. Whether or not apply z-score normalization. Z-score normalization is quite common in heatmap for gene/isoform expression.
+Z scores are: z = (x - mean)/std, so values in each row will get the mean of the row subtracted, then divided by the standard deviation of the row. This ensures that each row has mean of 0 and variance of 1.
+It is possible apply the same normalization to the column giving z_score = 1.
+
+**col_cluster** - True/False
+
+False is default. Whether or not cluster the samples.
+
+**method** - _str_
+
+Linkage method to use for calculating clusters.
+Default is "complete", because according to D'haeseleer P. Nat Biotechnol. 2005, complete linkage is one of the best linkage methods for gene expression clustering. See [seaborn.clustermap documentation to use other linkage methods](http://seaborn.pydata.org/generated/seaborn.clustermap.html) 
+
+**cmap** - _str_
+
+matplotlib colormap name or object, or list of colors.
+Default is "seismic". Check [here](https://matplotlib.org/examples/color/colormaps_reference.html) or [here](https://matplotlib.org/users/colormaps.html) for more color maps.
+See [seaborn.heatmap documentation for more information](https://seaborn.pydata.org/generated/seaborn.heatmap.html)
+
+**export** - True/False
+
+False is default. Whether or not export the selected isoforms as .xls file.
+
+**options
+Accept all the parameter and values accepted by seaborn.clustermap.
+See [seaborn.clustermap documentation for more information.](http://seaborn.pydata.org/generated/seaborn.clustermap.html)
+
+***
+
+**`self.plot(self, title="", legend=True, z_score=False, export=False, df=None, size=10, ci=None, **option)`**
+
+***
+
+**`self.search(self, word, where, how="table", export=False)`**
