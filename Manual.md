@@ -256,16 +256,92 @@ See [seaborn.heatmap documentation for more information](https://seaborn.pydata.
 
 **export** - True/False
 
-False is default. Whether or not export the selected isoforms as .xls file.
+False is default. Whether or not export the selected isoforms as .png file.
 
 **options
 Accept all the parameter and values accepted by seaborn.clustermap.
 See [seaborn.clustermap documentation for more information.](http://seaborn.pydata.org/generated/seaborn.clustermap.html)
+i.e.:
+
+     import papillon as pl
+
+     MyExp=pl.read_db("My Experiment")
+
+     MyExp.get_isoform()
+
+     MyExp.heatmap()
+
+     MyExp.heatmap(z_score=False, export=True)
+
+     MyExp.heatmap(z_score=True, col_cluster=True)
 
 ***
 
 **`self.plot(self, title="", legend=True, z_score=False, export=False, df=None, size=10, ci=None, **option)`**
 
+Create a lineplot with self.selected.  Max number of genes/isoforms is 200.
+
+![Plot Figure.png](https://www.dropbox.com/s/3tv0u84hxvwd0ws/tutorial_plot.png?raw=1)
+
+**title** - _str_
+
+accept a string as title of the plot
+
+
+**legend** - True/False 
+
+True is default. Whether show or not the legend. Default is True, if the number of genes is higher than 50 is forced to False.
+
+**z_score** - True/False
+
+False is default. Whether or not apply z-score normalization. Z-score normalization.
+Z scores are: z = (x - mean)/std, so values in each row will get the mean of the row subtracted, then divided by the standard deviation of the row. This ensures that each row has mean of 0 and variance of 1.
+
+**export** - True/False
+
+False is default. Whether or not export the selected isoforms as .png file.
+
+**df** - _pandas.DataFrame_
+
+accept a dataframe different from self.selected. It should have a papillon class structure.
+
+size
+=10, 
+
+ci
+=None
+
+**options - all the options accepted by seaborn.factorplot. [See seaborn.factorplot documentation for more info.](https://seaborn.pydata.org/generated/seaborn.factorplot.html)
+
+i.e.:
+
+     import papillon as pl
+
+     MyExp=pl.read_db("My Experiment")
+
+     MyExp.get_isoform()
+
+     MyExp.plot()
+
+     MyExp.plot(title="My genes", legend=False)
+
+     MyExp.heatmap(z_score=True, export=True)
+
 ***
 
 **`self.search(self, word, where, how="table", export=False)`**
+
+ search among gene/isoform names in detected and significant.
+
+**word** - _str_
+str to search among the gene names
+
+**where** - _"genes_detected"_, _"genes_significant"_, _"isoforms_detected"_, _"isoforms_significant"_
+define where search the word.
+
+**how** - accept:
+            "table" return the dataframe with the genes found
+            "list" return a list of names, no duplicates
+            "selected" put the genes found among the differential expressed 
+                       genes in self.selected (to plot),
+                       working only with where="significant"
