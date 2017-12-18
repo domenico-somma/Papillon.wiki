@@ -77,14 +77,11 @@ this class store cuffdiff/cummeRbund data. The class has the following attribute
 
 `self.isoforms_significant` - dataframe of isoforms significant expressed among comparisons
 
-Some papillon class method generate
+Some papillon class methods create
 
 `self.selected` - contains a list of genes/isoforms selected (according with `self.type_selected`)
 
 `self.type_selected` - could be either equal to "gene" or "isoform". Define the type of `self.selected` entry.
-
-
-
 
 ### Class Methods:
 
@@ -127,9 +124,27 @@ This method selects genes. Create `self.selected` and `self.type_selected="gene"
 
 **genelist**: _None_, _str_ or _list_ 
 
-with _None_ (default) select all the genes differential expressed in at least one comparison.
+with _None_ (default) select all the genes differential expressed in the select comparison. _str_ can be either a gene name or a plain text file with a list of gene names. _list_ accept a list of gene names. 
 
-=None, comparison=None, sign=None, export=False
+**comparison**: _None_ or _str_
+
+with _None_ (default) select all the genes differential expressed in at least one comparison. If _str_ is passed, it selects only genes differential expressed in that specific comparison
+
+**sign**: _None_, _">"_ or _"<"_
+
+with _None_ (default) select all the genes differential expressed in the select comparison. If sign is different from _None_, comparison is required.
+If _">"_ is passed, it selects all genes higher in the first term compared to the second one. The opposite with _"<"_
+
+I.e. 
+
+`self.get_gene(comparison="Sample 3_vs_Sample 4", sign=">")`
+
+select all the genes where Sample 3 is higher ( > ) than Sample 4
+
+
+**export** - True/False
+
+False is default. Whether or not export the selected genes as .xls file.
 
 i.e.:
 
@@ -137,13 +152,62 @@ i.e.:
 
      MyExp=pl.read_db("My Experiment")
 
-     MyExp.change_order(["Sample 4","Sample 3","Sample 2","Sample 1"]
+     MyExp.get_gene()
+
+     MyExp.get_gene(genelist="IL6", export=True)
+
+     MyExp.get_gene(genelist="my_list.txt", comparison="Sample 3_vs_Sample 4", sign="<")
 
 ***
 
-`self.get_isoform(genelist=None, comparison=None, sign=None, export=False, show_dup=False)`
+**`self.get_isoform(genelist=None, comparison=None, sign=None, export=False, show_dup=False)`**
 
-`self.onlyFPKM(eturn_as, **option)`
+This method selects isoform. Create `self.selected` and `self.type_selected="isoform"`
+
+**genelist**: _None_, _str_ or _list_ 
+
+with _None_ (default) select all the isoforms differential expressed in the select comparison. _str_ can be either a gene name or a plain text file with a list of gene names. _list_ accept a list of gene names. 
+
+**comparison**: _None_ or _str_
+
+with _None_ (default) select all the isoforms differential expressed in at least one comparison. If _str_ is passed, it selects only isoforms differential expressed in that specific comparison
+
+**sign**: _None_, _">"_ or _"<"_
+
+with _None_ (default) select all the isoforms differential expressed in the select comparison. If sign is different from _None_, comparison is required.
+If _">"_ is passed, it selects all isoforms higher in the first term compared to the second one. The opposite with _"<"_
+
+I.e. 
+
+`self.get_isoform(comparison="Sample 3_vs_Sample 4", sign=">")`
+
+select all the isoforms where Sample 3 is higher ( > ) than Sample 4
+
+
+**export** - True/False
+
+False is default. Whether or not export the selected isoforms as .xls file.
+
+**show_dup** - True/False
+False is default.  Whether or not indicate if there are more then 1 isoform for each gene name in the exported .xls file (export=True required)
+
+i.e.:
+
+     import papillon as pl
+
+     MyExp=pl.read_db("My Experiment")
+
+     MyExp.get_isoform()
+
+     MyExp.get_isoform(genelist="IL6", export=True)
+
+     MyExp.get_isoform(genelist="my_list.txt", comparison="Sample 3_vs_Sample 4", sign="<")
+
+***
+**`self.onlyFPKM(return_as, **option)`**
+
+
+
 
 `self.heatmap(z_score=True, col_cluster=False, method="complete", cmap="seismic", export=False, **options)`
 
