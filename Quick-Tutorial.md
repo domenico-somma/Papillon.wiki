@@ -94,13 +94,13 @@ Make heatmap is easy. After selected your genes/isoform just run:
 
 `MyExp.heatmap()`
 
-![Heatmap](https://www.dropbox.com/s/txsld8jp9bo5ylj/tutorial_heatmap_z.png?raw=1)
+![Heatmap figure](https://user-images.githubusercontent.com/34346930/34152788-b191fc90-e4a7-11e7-943d-644ec7d5bfc5.png)
 
 There are some parameters as well (for a complete list check the manual):
 * z_score – True/False apply z-score normalisation. Default for heatmap is True. 
      `MyExp.heatmap(z_score=False)`
 
-![Plot z-score=False](https://www.dropbox.com/s/tqipfuyf9mxjmyi/tutorial_heatmap.png?raw=1)
+![Plot figure z-score=False](https://user-images.githubusercontent.com/34346930/34152780-aa99f01e-e4a7-11e7-9c01-5ad50aa61f52.png)
 
 * col_cluster – True/False cluster samples. Default is False.
 * export – True/False save the image as .png. Default is False.
@@ -109,7 +109,7 @@ There are some parameters as well (for a complete list check the manual):
 Make plots is easy as well:
 `MyExp.plot()`
 
-![Plot](https://www.dropbox.com/s/3tv0u84hxvwd0ws/tutorial_plot.png?raw=1)
+![Plot figure](https://user-images.githubusercontent.com/34346930/34152794-b93f4088-e4a7-11e7-90f7-837499c6be85.png)
 
 and there are some parameters you can use (for a complete list check the manual):
 * z_score - True/False apply z-score normalisation. Default for plot is False.
