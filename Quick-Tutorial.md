@@ -21,7 +21,7 @@ _... gene_differential_expression... .tabular_
 
 _... transcript_differential_expression... .tabular_
 
-![Galaxy-Cuffdiff image](https://www.dropbox.com/s/fmseitpzlgme7pl/tutorial_fig1.png?raw=1)
+![Galaxy-Cuffdiff image](https://user-images.githubusercontent.com/34346930/34152766-9df608f2-e4a7-11e7-908d-6aae3f849bf7.png)
 
 Put them in the same folder, named for example "My Experiment". Open jupiter-notebook and run
 
