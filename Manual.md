@@ -12,9 +12,15 @@ Papillon is a python alternative to cummeRbund to read and plot Galaxy RNA-seq d
 
 
 ## Installation
-It is on Pypi, so you can install it with
+You can install Papillon using Pypi:
 
 `pip install papillon`
+
+or Anaconda through conda-forge:
+
+`conda config --add channels conda-forge`
+
+`conda install papillon`
 
 It should work with any IDE for data science (I tested jupyter-notebook and spyder).
 
@@ -63,9 +69,9 @@ what comparison do not import
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment", drop_comparison=["Sample 1_vs_Sample 2","Sample 3_vs_Sample 4"])
+     MyExp=pp.read_db("My Experiment", drop_comparison=["Sample 1_vs_Sample 2","Sample 3_vs_Sample 4"])
 
 
 ### Class:
@@ -104,9 +110,9 @@ Drop Comparison or list of comparisons and re-calculate significant genes/isofor
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.drop_comparison(["Sample 1_vs_Sample 2","Sample 3_vs_Sample 4"])
 
@@ -121,9 +127,9 @@ Change the samples order
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.change_order(["Sample 4","Sample 3","Sample 2","Sample 1"]
 
@@ -148,7 +154,7 @@ If _">"_ is passed, it selects all genes higher in the first term compared to th
 
 I.e. 
 
-`self.get_gene(self, comparison="Sample 3_vs_Sample 4", sign=">")`
+`MyExp.get_gene(comparison="Sample 3_vs_Sample 4", sign=">")`
 
 select all the genes where Sample 3 is higher ( > ) than Sample 4
 
@@ -159,9 +165,9 @@ False is default. Whether or not export the selected genes as .xls file.
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.get_gene()
 
@@ -190,7 +196,7 @@ If _">"_ is passed, it selects all isoforms higher in the first term compared to
 
 I.e. 
 
-`self.get_isoform(self, comparison="Sample 3_vs_Sample 4", sign=">")`
+`MyExp.get_isoform(comparison="Sample 3_vs_Sample 4", sign=">")`
 
 select all the isoforms where Sample 3 is higher ( > ) than Sample 4
 
@@ -205,9 +211,9 @@ False is default.  Whether or not indicate if there are more then 1 isoform for 
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.get_isoform()
 
@@ -230,9 +236,9 @@ extra_df parameter accepts an external dataframe (it has to be a papillon class 
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.get_isoform()
 
@@ -278,9 +284,9 @@ Accept all the parameter and values accepted by seaborn.clustermap.
 See [seaborn.clustermap documentation for more information.](http://seaborn.pydata.org/generated/seaborn.clustermap.html)
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.get_isoform()
 
@@ -326,9 +332,9 @@ Size of the figure to create. Default is 10
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.get_isoform()
 
@@ -364,10 +370,14 @@ False is default. Whether or not export the found isoforms/genes as .xls file.
 
 i.e.:
 
-     import papillon as pl
+     import papillon as pp
 
-     MyExp=pl.read_db("My Experiment")
+     MyExp=pp.read_db("My Experiment")
 
      MyExp.search(word="IL", where="genes_significant", export=True)
 
      MyExp.search(word="CCL", where="isoforms_detected", how="list")
+
+***
+
+Last update for v 0.1.0
