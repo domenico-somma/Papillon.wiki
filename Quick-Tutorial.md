@@ -2,11 +2,17 @@ If you have analysed RNA-seq via Galaxy and you want go through your data and pl
 Papillon is very easy to run.
 
 ## Step 1. Install
-[Install Jupiter Notebook](http://jupyter.org/install.html)
+[Install Jupiter Notebook](http://jupyter.org/install.html) through pip or anaconda
 
-and then install Papillon:
+and then install Papillon with from Pypi with:
 
 `pip install papillon`
+
+or from [conda-forge channel](https://github.com/conda-forge/papillon-feedstock) for Anaconda:
+
+`conda config --add channels conda-forge`
+
+`conda install papillon`
 
 ***
 
