@@ -2,7 +2,9 @@ If you have analysed RNA-seq via Galaxy and you want go through your data and pl
 Papillon is very easy to run.
 
 ## Step 1. Install
-[Install Jupiter Notebook](http://jupyter.org/install.html) through pip or anaconda
+Install a Scientific IDE such as Jupyter or [Spyder](https://github.com/spyder-ide/spyder#installation) (for this tutorial I use Jupyter)
+
+[Install Jupyter Notebook](http://jupyter.org/install.html) through pip or anaconda
 
 and then install Papillon with from Pypi with:
 
@@ -29,11 +31,11 @@ _... transcript_differential_expression... .tabular_
 
 ![Galaxy-Cuffdiff image](https://user-images.githubusercontent.com/34346930/34152766-9df608f2-e4a7-11e7-908d-6aae3f849bf7.png)
 
-Put them in the same folder, named for example "My Experiment". Open jupiter-notebook and run
+Put them in the same folder, named for example "My Experiment". Open jupyter-notebook and run
 
-`import papillon as pl`
+`import papillon as pp`
 
-`MyExp=pl.read_db("My Experiment")`
+`MyExp=pp.read_db("My Experiment")`
 
 This load the data and give you some information, such as sample names, comparisons found,number of genes detected and significant expressed
 
