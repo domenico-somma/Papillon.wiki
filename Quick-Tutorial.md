@@ -123,4 +123,4 @@ and there are some parameters you can use (for a complete list check the manual)
 
 ***
 
-Last update for v 0.1.0
+Last update for v 0.1.1
