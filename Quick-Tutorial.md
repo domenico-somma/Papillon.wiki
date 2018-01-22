@@ -33,7 +33,7 @@ Put them in the same folder, named for example "My Experiment". Open scientific 
 
 `import papillon as pp`
 
-`MyExp=pp.read_db("My Experiment")`
+`MyExp=pp.read_folder("My Experiment")`
 
 This load the data and give you some information, such as sample names, comparisons found, number of genes detected and significant expressed
 
@@ -113,7 +113,7 @@ There are some parameters as well (for a complete list check the manual):
 
 ### Plot
 Make plots is easy as well:
-`MyExp.plot()`
+`MyExp.lineplot()`
 
 ![Plot figure](https://user-images.githubusercontent.com/34346930/34152794-b93f4088-e4a7-11e7-90f7-837499c6be85.png)
 
