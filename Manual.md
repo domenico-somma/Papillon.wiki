@@ -16,7 +16,11 @@ You can install Papillon using Pypi:
 
 `pip install papillon`
 
-or Anaconda through conda-forge:
+or Anaconda through conda-forge either installing only papillon:
+
+`conda install -c conda-forge papillon`
+
+or adding the the conda-forge channel and then installing it:
 
 `conda config --add channels conda-forge`
 
