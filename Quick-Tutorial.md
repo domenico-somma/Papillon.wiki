@@ -10,9 +10,8 @@ and then install Papillon from Pypi with:
 
 or from [conda-forge channel](https://github.com/conda-forge/papillon-feedstock) for Anaconda:
 
-`conda config --add channels conda-forge`
+`conda install -c conda-forge papillon`
 
-`conda install papillon`
 
 ***
 
