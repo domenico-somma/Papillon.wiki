@@ -1,6 +1,6 @@
 ### What does "Papillon" mean?
-Papillon is a common word used in Italy for the bow tie.
-Every RNA-seq software takes the name from the tuxedo suite. Papillon (the P indicate that is wrote in Python) is an alternative software to cummeRbund (the R indicate that is wrote in R).
+Papillon is a common word used in Italy for the bowtie.
+Many RNA-seq software takes the name from the tuxedo suite. Papillon (the P indicate that is wrote in Python) is an alternative software to cummeRbund (the R indicate that is wrote in R).
 
 ### Who are you?
 Hi, I am Dom, member of the [Carmody](https://www.gla.ac.uk/researchinstitutes/iii/staff/ruaidhricarmody/)'s group at University of Glasgow. Check [authors file](https://github.com/domenico-somma/Papillon/blob/master/AUTHORS.md) for more contributors.
