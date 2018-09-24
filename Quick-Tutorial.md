@@ -48,30 +48,28 @@ You can select either differential expressed genes or differential expressed iso
 
 `MyExp.get_isoform()`
 
+and collect them in variables:
+
+
 You can select only few genes with the parameter genelist:
 
-`MyExp.get_gene( genelist = ["IL1","IL2","IL6"] )`
+`IL_genes = MyExp.get_gene( genelist = ["IL1","IL2","IL6"] )`
 
 Or if you have a list of gene names in a .txt file you can use it: 
 
-`MyExp.get_gene( genelist = "my_file.txt" )`
+`my_genes = MyExp.get_gene( genelist = "my_folder/my_file.txt" )`
 
-You can use more parameters (at the same time) such as:
+You can use more parameters at the same time such as (for a complete list check the manual):
 
 * comparison – select only genes/isoforms differential expressed in that specific comparison
 
-     `MyExp.get_isoform( comparison = "Sample 1_vs_Sample 4" )`
+     `my_genes = MyExp.get_isoform( comparison = "Sample 1_vs_Sample 4" )`
 
-* sign – in combination with comparison parameter, can select genes overexpressed in one sample compared to another
+* comparison_sign – in combination with comparison parameter, can select genes overexpressed in one sample compared to another
 
-     `MyExp.get_gene( comparison = "Sample 1_vs_Sample 4", sign = ">" )`
+     `my_genes = MyExp.get_gene( comparison = "Sample 1_vs_Sample 4", comparison_sign = ">" )`
 
       This select all the genes significant higher in the Sample 1 compared to Sample 4
-
-* export – True/False save the select genes as .xls file
-
-     `MyExp.get_isoform(export=True)`
-
 
 ### Search
 If you are not sure about a gene name you can search it with
@@ -89,15 +87,12 @@ If you are not sure about a gene name you can search it with
 ***
 
 ## Step 4. Make Graphs
-If you want, you can change the samples order with `.change_order(new_order_list)`, for example:
-
-`MyExp.change_order(["Sample 4","Sample 3","Sample 2","Sample 1"])`
 
 ### Heatmap
 
 Make heatmap is easy. After selected your genes/isoform just run:
 
-`MyExp.heatmap()`
+`my_genes.heatmap()`
 
 ![Heatmap figure](https://user-images.githubusercontent.com/34346930/34152788-b191fc90-e4a7-11e7-943d-644ec7d5bfc5.png)
 
@@ -112,7 +107,7 @@ There are some parameters as well (for a complete list check the manual):
 
 ### Plot
 Make plots is easy as well:
-`MyExp.lineplot()`
+`my_genes.lineplot()`
 
 ![Plot figure](https://user-images.githubusercontent.com/34346930/34152794-b93f4088-e4a7-11e7-90f7-837499c6be85.png)
 
@@ -122,4 +117,4 @@ and there are some parameters you can use (for a complete list check the manual)
 
 ***
 
-Last update for v 0.1.1
+Last update for v 0.2.0
