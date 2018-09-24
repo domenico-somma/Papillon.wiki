@@ -2,13 +2,11 @@ Papillon is a python alternative to cummeRbund to read and plot cuffdiff/Galaxy 
 
 [Installation](https://github.com/domenico-somma/Papillon/wiki/Manual#installation)
 
-[To start](https://github.com/domenico-somma/Papillon/wiki/Manual#to-start)
+[Before to start](https://github.com/domenico-somma/Papillon/wiki/Manual#before-to-start)
 
 [Functions](https://github.com/domenico-somma/Papillon/wiki/Manual#functions)
 
-[Class](https://github.com/domenico-somma/Papillon/wiki/Manual#class)
-
-[Class Methods](https://github.com/domenico-somma/Papillon/wiki/Manual#class-methods)
+[Classes](https://github.com/domenico-somma/Papillon/wiki/Manual#classes)
 
 
 ## Installation
